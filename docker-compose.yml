@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  mvp-ai-agent:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: mvp-ai-reviewer
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    tty: true
+    stdin_open: true
